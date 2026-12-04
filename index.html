@@ -120,6 +120,9 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .f .go{padding:12px;margin-top:6px;background:var(--pink)}
 .close{margin-top:12px;width:100%;font-size:11px;color:var(--ink2);padding:6px}
 .err{color:#d8345f;font-size:10px;min-height:14px}
+#vol{position:absolute;top:122px;right:14px;width:34px;height:140px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:3;color:#fff;font-size:15px}
+#vol input{-webkit-appearance:slider-vertical;appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:24px;height:104px;margin:0;accent-color:#fff;cursor:pointer}
+#vol button{background:none;border:0;color:#fff;font-size:17px;line-height:1;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -168,6 +171,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       <span style="width:22px"></span>
     </div>
     <button class="circle" id="cover-player" aria-label="곡 이미지 변경"><span>메이플 배경<br>이미지</span></button>
+    <div id="vol"><button id="vol-ic" aria-label="음소거">🔊</button><input id="vol-r" type="range" min="0" max="100" value="80" aria-label="볼륨"></div>
     <div class="sheet">
       <div class="now">NOW PLAYING</div>
       <h2 id="p-title">곡을 선택하세요</h2>
@@ -506,7 +510,14 @@ $("add-form").onsubmit=function(e){
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeA();closeT()}});
 
 (function(){var st=$("stage"),mn=document.querySelector("#p-list .mini");var sy=document.createElement("style");sy.textContent=".mini{cursor:pointer}.mini .hint{position:absolute;right:18px;top:13px;font-size:9px;font-weight:700;color:#8a97a4}@media (min-width:761px){.mini .hint{display:none}}";document.head.appendChild(sy);var h=document.createElement("div");h.className="hint";h.textContent="탭하면 플레이어 ›";mn.appendChild(h);mn.addEventListener("click",function(e){if(e.target.closest("#mini-bar,#mini-pp"))return;show("player")});var x0=null,y0=0;st.addEventListener("touchstart",function(e){if(e.target.closest(".bar,.modal"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});st.addEventListener("touchend",function(e){if(x0===null||!window.matchMedia("(max-width:760px)").matches)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;show(dx<0?"player":"list")},{passive:true})})();
-$("mini-pp").addEventListener("click",function(){if(window.matchMedia("(max-width:760px)").matches&&!S.playing)show("player")});/* 시작 */
+$("mini-pp").addEventListener("click",function(){if(window.matchMedia("(max-width:760px)").matches&&!S.playing)show("player")});/* 볼륨 */
+(function(){var K="maple-vol",v=0.8,last=0.8;try{var x=parseFloat(localStorage.getItem(K));if(x>=0&&x<=1)v=x}catch(e){}
+var r=document.getElementById("vol-r"),ic=document.getElementById("vol-ic");
+function apply(){try{A.volume=v}catch(e){}try{yt&&ytReady&&yt.setVolume(Math.round(v*100))}catch(e){}r.value=Math.round(v*100);ic.textContent=v===0?"🔇":v<.5?"🔉":"🔊";try{localStorage.setItem(K,v)}catch(e){}}
+r.addEventListener("input",function(){v=r.value/100;if(v>0)last=v;apply()});
+ic.addEventListener("click",function(){if(v>0){last=v;v=0}else v=last||.8;apply()});
+A.addEventListener("play",apply);apply();window.__applyVol=apply})();
+/* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
 </script>
