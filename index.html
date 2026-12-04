@@ -179,6 +179,9 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .hp .skip .icon{fill:var(--ink);stroke:var(--ink);filter:none}
 .hp .timer-btn{margin-top:8px;padding:6px 14px}
 #vol{top:24px!important}
+.l-head .circle{flex:none}
+.l-head .circle.trk{width:138px;height:138px}
+.l-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 </head>
 <body>
@@ -378,7 +381,7 @@ function paintNow(){
   $("p-title").textContent=t?t.title:"";
   $("p-sub").textContent=t?(t.sub||""):"";
   $("mini-title").textContent=t?t.title:"";
-  setImg($("cover-list"),(t&&t.img)||S.cover);$("cover-list").classList.toggle("trk",!!(t&&t.img));$("hp").classList.toggle("show",!!t);
+  setImg($("cover-list"),(t&&t.img)||S.cover);$("cover-list").classList.toggle("trk",!!(t&&t.img));$("hp").classList.toggle("show",!!t);document.querySelector(".l-head h1").textContent=t?t.title:"MapleStory BGM";
   setImg($("cover-player"),(t&&t.img)||"");
   $("dock").classList.toggle("show",S.cur>=0);$("p-list").classList.toggle("hasdock",S.cur>=0);
   paintPlay();renderList();
@@ -613,7 +616,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b55";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b56";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
