@@ -202,7 +202,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .cfb p{margin:0 0 16px;font-size:15px}.cfb div{display:flex;gap:12px;justify-content:center;align-items:center}
 .cfb button{font:inherit;font-weight:700;font-size:14px;padding:8px 18px;border-radius:14px;background:#eef1f7;color:var(--ink)}#cf-y{background:#d8345f;color:#fff}.cfb span{opacity:.4}
 .toast.mid{bottom:auto;top:50%;transform:translate(-50%,-50%)}
-.stage.idle .hp,.stage.idle #vol,.stage.idle #b-timer{opacity:0!important;pointer-events:none!important}
+.hp .main{transition:opacity .3s}.stage.idle .hp .main,.stage.idle #vol,.stage.idle #b-timer{opacity:0!important;pointer-events:none!important}
 .l-head .circle{flex:none}
 .l-head .circle,.l-head .circle.trk{width:110px;height:110px}
 #b-timer{display:none;margin:0 auto 0 0;padding:5px 12px;order:-1}#p-list .l-top .back{display:none}
@@ -287,7 +287,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b79</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b80</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -667,7 +667,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b79";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b80";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
