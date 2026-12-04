@@ -146,7 +146,11 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .list{bottom:0!important}
 #p-list.hasdock .list{bottom:214px!important}
 .dock,.grip,#p-player{user-select:none;-webkit-user-select:none}
-.dock{position:absolute;left:0;right:0;bottom:0;z-index:4;display:none;flex-direction:column;align-items:center;padding:8px 22px 18px;border-radius:30px 30px 0 0;background:linear-gradient(#fbf7fc,#e6e2ee);box-shadow:0 -8px 24px rgba(40,50,70,.2);touch-action:none}
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:4;display:none;flex-direction:column;align-items:center;padding:8px 22px 18px;border-radius:30px 30px 0 0;background-color:#f3eef6;box-shadow:0 -8px 24px rgba(40,50,70,.2);touch-action:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .32s,box-shadow .32s,background-color .32s}
+.stage[data-view="player"] .dock{transform:translateY(calc(-1 * var(--T,0px)));border-radius:0;box-shadow:0 0 0 rgba(40,50,70,0);background-color:rgba(243,238,246,0)}
+.grip,.dock .tt{transition:opacity .25s}
+.stage[data-view="player"] .grip,.stage[data-view="player"] .dock .tt{opacity:0}
+.stage[data-view="player"] .grip{pointer-events:none}
 .dock.show{display:flex}
 .grip{width:46px;height:5px;border-radius:3px;background:rgba(21,48,63,.25);margin-bottom:8px;flex:none;cursor:grab;padding:0}
 .dock .tt{font-size:13px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
@@ -569,17 +573,22 @@ var tt=$("mini-title");tt.className="tt";dock.appendChild(tt);st.appendChild($("
 dock.appendChild($("p-bar"));dock.appendChild($("p-cur").parentNode);
 dock.appendChild(document.querySelector("#p-player .main"));dock.appendChild($("b-timer"));
 pList.appendChild($("timer-modal"));
-function set(o){st.setAttribute("data-view",o?"player":"list");pl.style.transition="";pl.style.transform=""}
+function clearDock(){["transition","transform","borderRadius","boxShadow","backgroundColor"].forEach(function(k){dock.style[k]=""});var g=$("grip");g.style.opacity="";tt.style.opacity=""}
+function set(o){clearDock();st.setAttribute("data-view",o?"player":"list");pl.style.transition="";pl.style.transform=""}
 set(false);
 var y0=null,dy=0,drag=false,H=0,sup=false;
 var C=0,capEl=null,opening=true;
-function syncOff(){var h=dock.offsetHeight;pl.style.setProperty("--off",h>0?(h-24)+"px":"0px")}
+function syncOff(){var h=dock.offsetHeight;st.style.setProperty("--T",Math.max(0,pl.offsetHeight-h-372)+"px");pl.style.setProperty("--off",h>0?(h-24)+"px":"0px")}
 if(window.ResizeObserver)new ResizeObserver(syncOff).observe(dock);syncOff();
 function start(e,el){capEl=el;opening=(el===dock)?!isOpen():false;y0=e.clientY;dy=0;drag=false;H=pl.offsetHeight;C=Math.max(0,H-(dock.offsetHeight-24))}
 function isOpen(){return st.getAttribute("data-view")==="player"}
 function move(e){if(y0===null)return;dy=e.clientY-y0;
  if(!drag&&Math.abs(dy)>10){drag=true;pl.style.transition="none";try{capEl.setPointerCapture(e.pointerId)}catch(x){}}
- if(drag){var p=opening?Math.max(0,Math.min(C,C+dy)):Math.max(0,Math.min(C,dy));pl.style.transform="translateY("+p+"px)"}}
+ if(drag){var p=opening?Math.max(0,Math.min(C,C+dy)):Math.max(0,Math.min(C,dy));pl.style.transform="translateY("+p+"px)";
+  var f=C>0?1-p/C:0,T=parseFloat(st.style.getPropertyValue("--T"))||0;
+  dock.style.transition="none";dock.style.transform="translateY("+(-f*T)+"px)";dock.style.borderRadius=(30*(1-f))+"px "+(30*(1-f))+"px 0 0";
+  dock.style.boxShadow="0 -8px 24px rgba(40,50,70,"+(.2*(1-f))+")";
+  $("grip").style.opacity=1-f;tt.style.opacity=1-f}}
 function end(){if(y0===null)return;var was=drag;y0=null;drag=false;
  if(was){sup=true;setTimeout(function(){sup=false},50);set(opening?dy<-60:!(dy>80))}}
 document.addEventListener("pointermove",move);
@@ -611,7 +620,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b48";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b50";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
