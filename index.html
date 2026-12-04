@@ -180,7 +180,9 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .hp .timer-btn{margin-top:8px;padding:6px 14px}
 #vol{top:24px!important}
 .l-head .circle{flex:none}
-.l-head .circle.trk{width:138px;height:138px}
+.l-head .circle,.l-head .circle.trk{width:110px;height:110px}
+#b-timer{display:none;margin:0 0 0 auto;padding:5px 12px}
+.l-head.pl #b-timer{display:flex}
 .l-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 </head>
@@ -381,7 +383,7 @@ function paintNow(){
   $("p-title").textContent=t?t.title:"";
   $("p-sub").textContent=t?(t.sub||""):"";
   $("mini-title").textContent=t?t.title:"";
-  setImg($("cover-list"),(t&&t.img)||S.cover);$("cover-list").classList.toggle("trk",!!(t&&t.img));$("hp").classList.toggle("show",!!t);document.querySelector(".l-head h1").textContent=t?t.title:"MapleStory BGM";
+  setImg($("cover-list"),(t&&t.img)||S.cover);$("cover-list").classList.toggle("trk",!!(t&&t.img));$("hp").classList.toggle("show",!!t);document.querySelector(".l-head").classList.toggle("pl",!!t);document.querySelector(".l-head h1").textContent=t?t.title:"MapleStory BGM";
   setImg($("cover-player"),(t&&t.img)||"");
   $("dock").classList.toggle("show",S.cur>=0);$("p-list").classList.toggle("hasdock",S.cur>=0);
   paintPlay();renderList();
@@ -592,7 +594,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeA();cl
 var hp=document.createElement("div");hp.className="hp";hp.id="hp";
 var tm=$("p-cur").parentNode;
 hp.appendChild($("p-bar"));hp.appendChild(tm);
-hp.appendChild(document.querySelector("#p-player .main"));hp.appendChild($("b-timer"));
+hp.appendChild(document.querySelector("#p-player .main"));document.querySelector(".l-top").appendChild($("b-timer"));
 $("count").parentNode.appendChild(hp);
 $("stage").appendChild($("vol"));$("stage").appendChild($("toast"));
 $("p-list").appendChild($("timer-modal"));
@@ -616,7 +618,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b56";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b57";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
