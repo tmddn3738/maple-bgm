@@ -1,0 +1,13 @@
+{
+  "name": "메이플 BGM 플레이리스트",
+  "short_name": "메이플 BGM",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b2030",
+  "theme_color": "#1b2030",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
