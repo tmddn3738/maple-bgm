@@ -193,11 +193,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 #b-timer{display:none;margin:0 auto 0 0;padding:5px 12px;order:-1}#p-list .l-top .back{display:none}
 .l-head.pl #b-timer{display:flex}
 .l-head{background:#d9dce1!important}
-.row{background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),linear-gradient(180deg,#b9772a 0%,#9a5f1d 48%,#85500f 100%)!important;border:3px solid #4a2c0d!important;border-radius:9px!important;margin:9px 0!important;box-shadow:inset 0 2px 0 rgba(255,214,150,.55),inset 0 -3px 0 rgba(60,30,5,.45),0 3px 0 #3a2209,0 6px 10px rgba(0,0,0,.2)!important;padding-top:6px!important;padding-bottom:6px!important}
-.row.on{background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),linear-gradient(180deg,#d08f3a 0%,#b87425 48%,#9d610f 100%)!important;border-color:#2a1805!important}
-.row .meta b{color:#fff1cf;font-size:15px;letter-spacing:.3px;text-shadow:0 2px 0 #3a2209,0 0 3px #3a2209}
-.row .meta small{color:#f3d9a8}
-.row .more{color:#fff1cf}.row .more.ask{color:#fff;background:#d8345f}
+
 .l-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 </head>
@@ -276,7 +272,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b69</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b70</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -652,7 +648,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b69";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b70";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
