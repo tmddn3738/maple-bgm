@@ -120,19 +120,17 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .f .go{padding:12px;margin-top:6px;background:var(--pink)}
 .close{margin-top:12px;width:100%;font-size:11px;color:var(--ink2);padding:6px}
 .err{color:#d8345f;font-size:10px;min-height:14px}
-#vol{position:absolute;top:128px;right:12px;width:40px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;padding-bottom:8px}
-#vol-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(60,60,110,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .15s,background .2s}
-#vol-ic:hover{background:rgba(255,255,255,.8)}
-#vol-ic:active{transform:scale(.92)}
+#vol{position:absolute;top:118px;right:10px;width:40px;height:176px;border-radius:20px;display:flex;flex-direction:column;align-items:center;z-index:3;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(60,60,110,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s;touch-action:none}
+#vol.open{opacity:1}
+@media (hover:hover){#vol:hover{opacity:1}}
+#vol-ic{width:38px;height:38px;flex:none;display:grid;place-items:center;color:var(--ink);background:none;border:0}
 #vol-ic svg{width:19px;height:19px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #vol-ic .w{fill:none}
 #vol.muted #vol-ic{color:var(--pink)}
-#vol-p{width:30px;height:116px;border-radius:15px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(60,60,110,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);position:relative;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s;touch-action:none;cursor:pointer}
-#vol-t{position:absolute;left:50%;top:12px;bottom:12px;width:4px;margin-left:-2px;border-radius:2px;background:rgba(21,48,63,.18)}
+#vol-p{flex:1;width:100%;position:relative;cursor:pointer;touch-action:none}
+#vol-t{position:absolute;left:50%;top:6px;bottom:16px;width:4px;margin-left:-2px;border-radius:2px;background:rgba(21,48,63,.18)}
 #vol-f{position:absolute;left:0;right:0;bottom:0;border-radius:2px;background:var(--pink)}
 #vol-k{position:absolute;left:50%;width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(21,48,63,.4);border:2px solid var(--pink)}
-#vol.open #vol-p{opacity:1;transform:none;pointer-events:auto}
-@media (hover:hover){#vol:hover #vol-p{opacity:1;transform:none;pointer-events:auto}}
 #add-open,.heart,.more{display:none!important}
 .circle span{display:none!important}
 </style>
@@ -533,11 +531,11 @@ try{localStorage.setItem(K,v)}catch(e){}}
 function pop(){box.classList.add("open");clearTimeout(tm);tm=setTimeout(function(){box.classList.remove("open")},2500)}
 function setY(e){var r=T.getBoundingClientRect();v=Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height));v=Math.round(v*100)/100;if(v>0)last=v;apply();pop()}
 var drag=false;
-P.addEventListener("pointerdown",function(e){drag=true;try{P.setPointerCapture(e.pointerId)}catch(x){}setY(e);e.preventDefault()});
+P.addEventListener("pointerdown",function(e){if(!was){e.preventDefault();return}drag=true;try{P.setPointerCapture(e.pointerId)}catch(x){}setY(e);e.preventDefault()});
 P.addEventListener("pointermove",function(e){if(drag)setY(e)});
 P.addEventListener("pointerup",function(){drag=false});P.addEventListener("pointercancel",function(){drag=false});
-var touch=window.matchMedia("(hover:none)").matches;
-ic.addEventListener("click",function(){if(touch&&!box.classList.contains("open")){pop();return}
+var touch=window.matchMedia("(hover:none)").matches;var was=false;box.addEventListener("pointerdown",function(){was=box.classList.contains("open")||!touch;pop()},true);
+ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 시작 */
