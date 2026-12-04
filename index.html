@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .phone{position:relative;width:330px;height:660px;border-radius:38px;overflow:hidden;background:var(--glass);box-shadow:0 30px 60px rgba(0,0,0,.45);flex:none}
 @media (max-width:760px){
   .stage[data-view="list"] #p-player,.stage[data-view="player"] #p-list{display:none}
-  .phone{width:min(360px,100%);height:min(700px,calc(100dvh - 32px))}
+  .phone{width:min(360px,calc(100vw - 32px));height:min(700px,calc(100dvh - 32px))}
 }
 @media (min-width:761px){.back{visibility:hidden}}
 .hide-yt{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
