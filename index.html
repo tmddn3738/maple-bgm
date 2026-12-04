@@ -193,8 +193,10 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .l-head{justify-content:flex-start!important;padding-top:22px!important}
 .l-head .circle,.l-head .circle.trk{width:170px!important;height:170px!important;margin-top:0!important}
 @media (max-height:740px){.l-head{padding-top:14px!important}}
-.l-head .circle,.l-head .circle.trk{width:max(110px,calc(min(700px,100dvh - 32px) - 480px))!important;height:max(110px,calc(min(700px,100dvh - 32px) - 480px))!important}
+.l-head .circle,.l-head .circle.trk{width:max(110px,calc(min(700px,100dvh - 32px) - 504px))!important;height:max(110px,calc(min(700px,100dvh - 32px) - 504px))!important}
+@media (max-height:740px){.l-head .circle,.l-head .circle.trk{width:max(110px,calc(min(700px,100dvh - 32px) - 480px))!important;height:max(110px,calc(min(700px,100dvh - 32px) - 480px))!important}}
 #cover-list,#cover-player{pointer-events:none;cursor:default}
+.l-head>*{flex:none!important}
 .cf{position:absolute;inset:0;background:rgba(21,48,63,.45);display:none;align-items:center;justify-content:center;z-index:20}.cf.on{display:flex}
 .cfb{background:#fff;border-radius:22px;padding:22px 26px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.25);font-weight:700;color:var(--ink)}
 .cfb p{margin:0 0 16px;font-size:15px}.cfb div{display:flex;gap:12px;justify-content:center;align-items:center}
@@ -285,7 +287,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b78</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b79</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -665,7 +667,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b78";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b79";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
