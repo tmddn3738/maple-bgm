@@ -26,16 +26,15 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 
 .stage{display:flex;gap:28px;align-items:center;justify-content:center}
 .phone{position:relative;width:330px;height:660px;border-radius:38px;overflow:hidden;background:var(--glass);box-shadow:0 30px 60px rgba(0,0,0,.45);flex:none}
+.stage{display:grid;overflow:hidden;border-radius:38px}
+.stage>.phone{grid-area:1/1}
+#p-player{z-index:3;touch-action:none;transition:transform .32s cubic-bezier(.2,.8,.2,1);transform:translateY(100%)}
+.stage[data-view="player"] #p-player{transform:none}
+.stage[data-view="list"] #p-player{pointer-events:none}
+#to-list svg{transform:rotate(-90deg)}
 @media (max-width:760px){
-  .stage{display:grid;overflow:hidden;border-radius:38px}
-  .stage>.phone{grid-area:1/1}
-  #p-player{z-index:3;touch-action:none;transition:transform .32s cubic-bezier(.2,.8,.2,1);transform:translateY(100%)}
-  .stage[data-view="player"] #p-player{transform:none}
-  .stage[data-view="list"] #p-player{pointer-events:none}
-  #to-list svg{transform:rotate(-90deg)}
   .phone{width:min(360px,calc(100vw - 32px));height:min(700px,calc(100dvh - 32px))}
 }
-@media (min-width:761px){.back{visibility:hidden}}
 .hide-yt{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
 
 /* 공통 */
@@ -146,6 +145,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .mini{display:none!important}
 .list{bottom:0!important}
 #p-list.hasdock .list{bottom:214px!important}
+.dock,.grip,#p-player{user-select:none;-webkit-user-select:none}
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:4;display:none;flex-direction:column;align-items:center;padding:8px 22px 18px;border-radius:30px 30px 0 0;background:linear-gradient(#fbf7fc,#e6e2ee);box-shadow:0 -8px 24px rgba(40,50,70,.2);touch-action:none}
 .dock.show{display:flex}
 .grip{width:46px;height:5px;border-radius:3px;background:rgba(21,48,63,.25);margin-bottom:8px;flex:none;cursor:grab;padding:0}
@@ -572,24 +572,22 @@ pList.appendChild($("timer-modal"));
 function set(o){st.setAttribute("data-view",o?"player":"list");pl.style.transition="";pl.style.transform=""}
 set(false);
 var y0=null,dy=0,drag=false,H=0,sup=false;
-function start(e){if(!mq.matches)return;y0=e.clientY;dy=0;drag=false;H=pl.offsetHeight}
-function move(e,opening){if(y0===null)return;dy=e.clientY-y0;
- if(!drag&&Math.abs(dy)>10){drag=true;pl.style.transition="none"}
- if(drag){var p=opening?Math.max(0,Math.min(H,H+dy)):Math.max(0,Math.min(H,dy));pl.style.transform="translateY("+p+"px)"}}
-function end(opening){if(y0===null)return;var was=drag;y0=null;drag=false;
- if(was){sup=true;setTimeout(function(){sup=false},50);set(opening?dy<-60:!(dy>80))}}
-dock.addEventListener("pointerdown",function(e){start(e);try{dock.setPointerCapture(e.pointerId)}catch(x){}});
+var capEl=null,opening=true;
+function start(e,el){capEl=el;opening=(el===dock)?!isOpen():false;y0=e.clientY;dy=0;drag=false;H=pl.offsetHeight}
 function isOpen(){return st.getAttribute("data-view")==="player"}
-dock.addEventListener("pointermove",function(e){move(e,!isOpen())});
-dock.addEventListener("pointerup",function(){end(!isOpen())});
-dock.addEventListener("pointercancel",function(){end(!isOpen())});
+function move(e){if(y0===null)return;dy=e.clientY-y0;
+ if(!drag&&Math.abs(dy)>10){drag=true;pl.style.transition="none";try{capEl.setPointerCapture(e.pointerId)}catch(x){}}
+ if(drag){var p=opening?Math.max(0,Math.min(H,H+dy)):Math.max(0,Math.min(H,dy));pl.style.transform="translateY("+p+"px)"}}
+function end(){if(y0===null)return;var was=drag;y0=null;drag=false;
+ if(was){sup=true;setTimeout(function(){sup=false},50);set(opening?dy<-60:!(dy>80))}}
+document.addEventListener("pointermove",move);
+document.addEventListener("pointerup",end);
+document.addEventListener("pointercancel",end);
+dock.addEventListener("pointerdown",function(e){start(e,dock)});
 dock.addEventListener("click",function(e){if(sup){e.stopPropagation();e.preventDefault()}},true);
-pl.addEventListener("pointerdown",function(e){if(e.target.closest("#vol,.modal"))return;start(e);try{pl.setPointerCapture(e.pointerId)}catch(x){}});
-pl.addEventListener("pointermove",function(e){move(e,false)});
-pl.addEventListener("pointerup",function(){end(false)});
-pl.addEventListener("pointercancel",function(){end(false)});
+pl.addEventListener("pointerdown",function(e){if(e.target.closest("#vol,.modal"))return;start(e,pl)});
 pl.addEventListener("click",function(e){if(sup){e.stopPropagation();e.preventDefault()}},true);
-$("grip").addEventListener("click",function(){if(mq.matches)set(!isOpen())});
+$("grip").addEventListener("click",function(){set(!isOpen())});
 $("to-list").onclick=function(){set(false)};
 })();
 /* 볼륨 */
@@ -611,7 +609,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b45";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b47";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
