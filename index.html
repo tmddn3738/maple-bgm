@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 
 /* 플레이리스트 화면 */
 #p-list{background:var(--glass)}
-.l-head{height:262px;background:linear-gradient(135deg,#5fd6ee 0%,#9a8cf5 22%,#f060c8 48%,#fd8f6e 70%,#f6f26a 100%);padding:20px 22px;display:flex;flex-direction:column;align-items:center}
+.l-head{height:262px;background:#a9b0cf;padding:20px 22px;display:flex;flex-direction:column;align-items:center}
 .l-top{width:100%;display:flex;justify-content:space-between}
 .l-head .circle{width:92px;height:92px;margin-top:6px;background-color:#ece4ee}
 .l-head h1{font-size:20px;font-weight:800;margin-top:20px;letter-spacing:.2px}
@@ -133,6 +133,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 #vol-k{position:absolute;left:50%;width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(21,48,63,.4);border:2px solid var(--pink)}
 #vol.open #vol-p{opacity:1;transform:none;pointer-events:auto}
 @media (hover:hover){#vol:hover #vol-p{opacity:1;transform:none;pointer-events:auto}}
+#cover-player.leaf{background-size:58%;background-position:center;background-color:#fff4ea}
 </style>
 </head>
 <body>
@@ -256,8 +257,7 @@ function renderList(){
     h+='<div class="row'+(i===S.cur?" on":"")+'" data-i="'+i+'" role="button" tabindex="0">'+
       '<span class="round" aria-hidden="true">'+PLAY_SM+'</span>'+
       '<span class="meta"><b>'+esc(t.title)+'</b><small>'+esc((t.src||t.url)?t.sub||"":"음원 대기 중")+'</small></span>'+
-      '<button class="heart'+(S.favs[i]?" on":"")+'" data-fav="'+i+'" aria-label="좋아요">'+HEART+'</button>'+
-      '<button class="more'+(S.pendingDelete===i?" ask":"")+'" data-del="'+i+'" aria-label="삭제">'+(S.pendingDelete===i?"삭제?":"⋮")+'</button></div>';
+      '</div>';
   });
   $("list").innerHTML=h;
   $("count").textContent=S.tracks.length+"곡";
@@ -315,7 +315,7 @@ function paintNow(){
   $("p-sub").textContent=t?(t.sub||""):"플레이리스트에서 곡을 고르세요";
   $("mini-title").textContent=t?t.title:"곡을 선택하세요";
   setImg($("cover-list"),S.cover);
-  setImg($("cover-player"),(t&&t.img)||"");
+  setImg($("cover-player"),(t&&t.img)||(t?"":"leaf.png"));$("cover-player").classList.toggle("leaf",!t);
   paintPlay();renderList();
 }
 function paintPlay(){
