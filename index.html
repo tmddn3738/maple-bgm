@@ -178,7 +178,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .hp .sm.on{color:var(--ink)}.hp .sm.on::after{background:var(--ink)}
 .hp .skip .icon{fill:var(--ink);stroke:var(--ink);filter:none}
 .hp .timer-btn{margin-top:8px;padding:6px 14px}
-#vol{top:24px!important}
+#vol{top:24px!important;opacity:1!important;pointer-events:auto!important}
 .l-head .circle{flex:none}
 .l-head .circle,.l-head .circle.trk{width:110px;height:110px}
 #b-timer{display:none;margin:0 auto 0 0;padding:5px 12px;order:-1}#p-list .l-top .back{display:none}
@@ -613,12 +613,12 @@ var drag=false;
 P.addEventListener("pointerdown",function(e){if(!was){e.preventDefault();return}drag=true;try{P.setPointerCapture(e.pointerId)}catch(x){}setY(e);e.preventDefault()});
 P.addEventListener("pointermove",function(e){if(drag)setY(e)});
 P.addEventListener("pointerup",function(){drag=false});P.addEventListener("pointercancel",function(){drag=false});
-var touch=window.matchMedia("(hover:none)").matches;var was=false;box.addEventListener("pointerdown",function(){was=box.classList.contains("open")||!touch;pop()},true);
+var touch=false;var was=false;box.addEventListener("pointerdown",function(){was=box.classList.contains("open")||!touch;pop()},true);
 ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b58";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b59";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
