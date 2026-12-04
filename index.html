@@ -237,7 +237,7 @@ function renderList(){
   S.tracks.forEach(function(t,i){
     h+='<div class="row'+(i===S.cur?" on":"")+'" data-i="'+i+'" role="button" tabindex="0">'+
       '<span class="round" aria-hidden="true">'+PLAY_SM+'</span>'+
-      '<span class="meta"><b>'+esc(t.title)+'</b><small>'+esc(t.url?t.sub||"":"링크 대기 중")+'</small></span>'+
+      '<span class="meta"><b>'+esc(t.title)+'</b><small>'+esc((t.src||t.url)?t.sub||"":"음원 대기 중")+'</small></span>'+
       '<button class="heart'+(S.favs[i]?" on":"")+'" data-fav="'+i+'" aria-label="좋아요">'+HEART+'</button>'+
       '<button class="more'+(S.pendingDelete===i?" ask":"")+'" data-del="'+i+'" aria-label="삭제">'+(S.pendingDelete===i?"삭제?":"⋮")+'</button></div>';
   });
@@ -501,7 +501,7 @@ $("add-form").onsubmit=function(e){
 };
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeA();closeT()}});
 
-/* 시작 */
+(function(){var st=$("stage"),mn=document.querySelector("#p-list .mini");var sy=document.createElement("style");sy.textContent=".mini{cursor:pointer}.mini .hint{position:absolute;right:18px;top:13px;font-size:9px;font-weight:700;color:#8a97a4}@media (min-width:761px){.mini .hint{display:none}}";document.head.appendChild(sy);var h=document.createElement("div");h.className="hint";h.textContent="탭하면 플레이어 ›";mn.appendChild(h);mn.addEventListener("click",function(e){if(e.target.closest("#mini-bar,#mini-pp"))return;show("player")});var x0=null,y0=0;st.addEventListener("touchstart",function(e){if(e.target.closest(".bar,.modal"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});st.addEventListener("touchend",function(e){if(x0===null||!window.matchMedia("(max-width:760px)").matches)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;show(dx<0?"player":"list")},{passive:true})})();/* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
 </script>
