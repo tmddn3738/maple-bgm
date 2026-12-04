@@ -227,6 +227,7 @@ var KEY="maple-bgm-v5";
 var S={tracks:DEFAULT_TRACKS.slice(),cover:"",favs:{},cur:-1,shuffle:false,repeat:"off",order:[],pos:0,playing:false,timerEnd:0,pendingDelete:-1};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv){S.tracks=sv.tracks||S.tracks;S.cover=sv.cover||"";S.favs=sv.favs||{};S.shuffle=!!sv.shuffle;S.repeat=sv.repeat||"off";}}catch(e){}
 if(!S.cover)S.cover="leaf.png";
+S.tracks.sort(function(a,b){return String(a.title).localeCompare(String(b.title),"ko")});
 function save(){try{localStorage.setItem(KEY,JSON.stringify({tracks:S.tracks,cover:S.cover,favs:S.favs,shuffle:S.shuffle,repeat:S.repeat}));}catch(e){}}
 
 var $=function(id){return document.getElementById(id)};
