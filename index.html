@@ -292,7 +292,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b87</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b88</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -424,6 +424,10 @@ function paintNow(){
   setImg($("cover-player"),(t&&t.img)||"");
   $("dock").classList.toggle("show",S.cur>=0);$("p-list").classList.toggle("hasdock",S.cur>=0);
   paintPlay();renderList();
+  try{var L=$("list"),R=L.querySelector(".row.on");
+    if(R){var lr=L.getBoundingClientRect(),rr=R.getBoundingClientRect(),st=L.scrollTop,top=rr.top-lr.top+st,h=rr.height,v=L.clientHeight;
+      if(top<st||top+h>st+v){var to=Math.max(0,top-(v-h)/2);
+        if(L.scrollTo&&!window.__noSmooth)L.scrollTo({top:to,behavior:"smooth"});else L.scrollTop=to}}}catch(e){}
 }
 function paintPlay(){
   var ic=S.playing?ICON_PAUSE:ICON_PLAY;
@@ -678,7 +682,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b87";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b88";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
