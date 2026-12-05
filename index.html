@@ -19,13 +19,13 @@
 --font:"Montserrat","Noto Sans KR",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:radial-gradient(120% 90% at 50% 0%,#262d44,#161a27);color:var(--ink);font-family:var(--font);color-scheme:dark;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+body{background:radial-gradient(120% 90% at 50% 0%,#262d44,#161a27);color:var(--ink);font-family:var(--font);color-scheme:dark;display:flex;align-items:safe center;justify-content:safe center;padding:16px;overflow:auto}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .stage{display:flex;gap:28px;align-items:center;justify-content:center}
-.phone{position:relative;width:330px;height:660px;border-radius:38px;overflow:hidden;background:var(--glass);box-shadow:0 30px 60px rgba(0,0,0,.45);flex:none}
+.phone{position:relative;width:min(360px,calc(100vw - 32px));height:min(700px,calc(100dvh - 32px));min-height:560px;border-radius:38px;overflow:hidden;background:var(--glass);box-shadow:0 30px 60px rgba(0,0,0,.45);flex:none}
 .stage{display:grid;overflow:hidden;border-radius:38px;position:relative}
 .stage>.phone{grid-area:1/1}
 #p-player{z-index:3;touch-action:none;transform:translateY(calc(100% - var(--off,0px)))}
@@ -214,6 +214,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 
 
 .l-head h1{white-space:nowrap;overflow:hidden;max-width:100%}
+@media (max-height:660px){.l-head{padding-top:10px!important}.l-head .circle,.l-head .circle.trk{width:88px!important;height:88px!important}.l-head h1{margin-top:6px;font-size:17px}.l-head:not(.pl) #count{top:14px}.pbtn0 .big{margin-top:38px}}
 </style>
 </head>
 <body>
@@ -292,7 +293,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b91</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b92</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -683,7 +684,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b91";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b92";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
