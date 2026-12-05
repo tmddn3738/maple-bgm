@@ -134,12 +134,12 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 #vol-t{position:absolute;left:50%;top:6px;bottom:16px;width:4px;margin-left:-2px;border-radius:2px;background:rgba(21,48,63,.18)}
 #vol-f{position:absolute;left:0;right:0;bottom:0;border-radius:2px;background:var(--pink)}
 #vol-k{position:absolute;left:50%;width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(21,48,63,.4);border:2px solid var(--pink)}
-#add-open{display:none!important}
+#add-open,.heart{display:none!important}
 #p-list .back{visibility:hidden}
 .more{width:30px;height:34px;display:grid;place-items:center;font-size:18px}
 .more.ask{width:auto;height:auto;padding:6px 10px;border-radius:12px;background:rgba(216,52,95,.12)}
 .circle span{display:none!important}
-.row .round{flex:none}.row .round .icon{fill:#fff;stroke:#fff}
+.row .round{display:none!important}
 #mini-pp{display:none!important}
 .mini{display:none!important}
 .list{bottom:0!important}
@@ -292,7 +292,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b90</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b91</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -683,7 +683,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b90";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b91";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
