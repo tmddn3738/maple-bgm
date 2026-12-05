@@ -134,12 +134,12 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 #vol-t{position:absolute;left:50%;top:6px;bottom:16px;width:4px;margin-left:-2px;border-radius:2px;background:rgba(21,48,63,.18)}
 #vol-f{position:absolute;left:0;right:0;bottom:0;border-radius:2px;background:var(--pink)}
 #vol-k{position:absolute;left:50%;width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(21,48,63,.4);border:2px solid var(--pink)}
-#add-open,.heart{display:none!important}
+#add-open{display:none!important}
 #p-list .back{visibility:hidden}
 .more{width:30px;height:34px;display:grid;place-items:center;font-size:18px}
 .more.ask{width:auto;height:auto;padding:6px 10px;border-radius:12px;background:rgba(216,52,95,.12)}
 .circle span{display:none!important}
-.row .round{display:none!important}
+.row .round{flex:none}.row .round .icon{fill:#fff;stroke:#fff}
 #mini-pp{display:none!important}
 .mini{display:none!important}
 .list{bottom:0!important}
@@ -213,7 +213,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
 .l-head.pl #b-timer{display:flex}
 
 
-.l-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.l-head h1{white-space:nowrap;overflow:hidden;max-width:100%}
 </style>
 </head>
 <body>
@@ -292,7 +292,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b88</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b90</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -415,12 +415,13 @@ if($("file"))$("file").onchange=function(e){
 };
 
 /* ============ 재생 상태 표시 ============ */
+function fitTitle(){var h=document.querySelector(".l-head h1");if(!h)return;h.style.fontSize="";var z=parseFloat(getComputedStyle(h).fontSize)||20;while(h.scrollWidth>h.clientWidth+1&&z>9){z-=.5;h.style.fontSize=z+"px"}}
 function paintNow(){
   var t=S.tracks[S.cur];
   $("p-title").textContent=t?t.title:"";
   $("p-sub").textContent=t?(t.sub||""):"";
   $("mini-title").textContent=t?t.title:"";
-  setImg($("cover-list"),(t&&t.img)||S.cover);$("cover-list").classList.toggle("trk",!!(t&&t.img));$("hp").classList.toggle("show",!!t);$("vol").classList.toggle("on",!!t);document.querySelector(".l-head").classList.toggle("pl",!!t);document.querySelector(".l-head h1").textContent=t?t.title:"MapleStory BGM";
+  setImg($("cover-list"),(t&&t.img)||S.cover);$("cover-list").classList.toggle("trk",!!(t&&t.img));$("hp").classList.toggle("show",!!t);$("vol").classList.toggle("on",!!t);document.querySelector(".l-head").classList.toggle("pl",!!t);document.querySelector(".l-head h1").textContent=t?t.title:"MapleStory BGM";fitTitle();
   setImg($("cover-player"),(t&&t.img)||"");
   $("dock").classList.toggle("show",S.cur>=0);$("p-list").classList.toggle("hasdock",S.cur>=0);
   paintPlay();renderList();
@@ -682,7 +683,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b88";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b90";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
