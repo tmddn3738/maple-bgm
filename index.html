@@ -292,7 +292,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b89</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b88</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -323,9 +323,9 @@ var DEFAULT_TRACKS=[
 var KEY="maple-bgm-v14";
 var S={tracks:DEFAULT_TRACKS.slice(),cover:"",favs:{},cur:-1,shuffle:false,repeat:"off",order:[],pos:0,playing:false,timerEnd:0,pendingDelete:-1};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv){S.cover=sv.cover||"";S.favs=sv.favs||{};S.shuffle=!!sv.shuffle;S.repeat=sv.repeat||"off";}}catch(e){}
-var DEL=[];try{localStorage.removeItem("maple-del");DEL=JSON.parse(sessionStorage.getItem("maple-del")||"[]")}catch(e){}
-
-
+var DEL=[];try{DEL=JSON.parse(localStorage.getItem("maple-del")||"[]")}catch(e){}
+try{if(!localStorage.getItem("maple-fix-all2")||/[?&]reset\b/.test(location.search)){DEL=[];localStorage.setItem("maple-del","[]");localStorage.setItem("maple-fix-all2","1")}}catch(e){}
+try{if(!localStorage.getItem("maple-fix-login")){DEL=DEL.filter(function(t){return t!=="로그인"});localStorage.setItem("maple-del",JSON.stringify(DEL));localStorage.setItem("maple-fix-login","1")}}catch(e){}
 S.tracks=S.tracks.filter(function(t){return DEL.indexOf(t.title)<0});
 if(!S.cover)S.cover="leaf.png";
 S.tracks.sort(function(a,b){return String(a.title).localeCompare(String(b.title),"ko")});
@@ -383,7 +383,7 @@ $("cf-n").onclick=function(){cf.classList.remove("on");S.pendingDelete=-1;render
 cf.addEventListener("click",function(e){if(e.target===cf)$("cf-n").onclick()});
 $("cf-y").onclick=function(){cf.classList.remove("on");if(cfIdx>=0){removeTrack(cfIdx);cfIdx=-1;toast("삭제되었습니다");var tt=$("toast");tt.classList.add("mid");setTimeout(function(){tt.classList.remove("mid")},2200)}};
 function removeTrack(i){
-  DEL.push(S.tracks[i].title);try{sessionStorage.setItem("maple-del",JSON.stringify(DEL))}catch(e){}
+  DEL.push(S.tracks[i].title);try{localStorage.setItem("maple-del",JSON.stringify(DEL))}catch(e){}
   S.tracks.splice(i,1);
   var nf={};Object.keys(S.favs).forEach(function(k){k=+k;if(k<i)nf[k]=S.favs[k];else if(k>i)nf[k-1]=S.favs[k]});S.favs=nf;
   if(S.cur===i){stop();S.cur=-1;paintNow()}else if(S.cur>i){S.cur--}
@@ -682,7 +682,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b89";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b88";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
