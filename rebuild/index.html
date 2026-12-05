@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>메이플 BGM</title>
+<meta name="theme-color" content="#3b4fd8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#151826;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#app{--rh:56px;position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+#top{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:56px 22px 14px;background:linear-gradient(160deg,#2f6bff 0%,#5a4fe0 45%,#8a3fd1 100%)}
+@media (max-height:700px){#app{--rh:48px}}
+#ver{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.ctl{transition:opacity .25s}
+#app.hide .ctl{opacity:0;pointer-events:none}
+#timerBtn{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;height:36px;min-width:36px;padding:0 10px;border:0;border-radius:18px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;display:flex;align-items:center;gap:6px}
+#timerBtn svg{width:18px;height:18px}
+#timerMenu{position:absolute;top:calc(54px + env(safe-area-inset-top));left:12px;background:rgba(20,22,40,.95);border-radius:12px;padding:6px;display:none;z-index:5}
+#timerMenu.open{display:block}
+#timerMenu button{display:block;width:100%;padding:9px 18px;border:0;background:none;color:#fff;font-size:15px;text-align:left;border-radius:8px}
+#timerMenu button:active{background:rgba(255,255,255,.12)}
+#disc{width:max(90px,min(64vw,300px,calc(100dvh - 5 * var(--rh) - 270px)));aspect-ratio:1;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.15);box-shadow:0 10px 30px rgba(0,0,0,.35);flex-shrink:0}
+#disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#app.init #disc img{object-fit:contain;padding:14%}
+#title{margin-top:16px;font-size:22px;font-weight:700;text-align:center;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;max-width:100%}
+#count{margin-top:6px;font-size:14px;opacity:.8}
+#app:not(.init) #count{display:none}
+#seek{width:100%;margin-top:14px}
+#app.init #seek{visibility:hidden}
+#bar{position:relative;height:24px;touch-action:none;cursor:pointer}
+#bar .track{position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+#bar .fill{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:#fff;width:0}
+#bar .knob{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;left:0}
+#times{display:flex;justify-content:space-between;font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+#btns{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px;width:100%}
+#btns button{border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%}
+#btns button svg{width:26px;height:26px;fill:currentColor}
+#btns #play{width:64px;height:64px;background:rgba(255,255,255,.95);color:#4b47d6}
+#btns #play svg{width:32px;height:32px}
+#btns .off{opacity:.45}
+#repeat{position:relative}
+#repeat i{position:absolute;font-style:normal;font-size:10px;font-weight:700;right:6px;bottom:6px}
+#app.init #btns .side{visibility:hidden}
+#vol{display:flex;align-items:center;gap:10px;width:80%;margin-top:6px}
+#app.init #vol{visibility:hidden}
+#vol svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
+#vol input{flex:1;accent-color:#fff}
+#list::-webkit-scrollbar{width:0}
+#list{position:relative;scrollbar-width:none;height:calc(5 * var(--rh));flex-shrink:0;overflow-y:auto;background:#1b1f33;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+.row{height:var(--rh);display:flex;align-items:center;padding:0 6px 0 20px;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
+.row .name{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.cur .name{color:#9fb4ff;font-weight:700}
+.row .more{border:0;background:none;color:#fff;opacity:.7;width:44px;height:44px;font-size:20px}
+.row .del{border:0;background:#e5484d;color:#fff;font-size:14px;height:32px;padding:0 14px;border-radius:16px;margin-right:4px;display:none}
+.row.armed .del{display:block}
+.row.armed .more{display:none}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:10}
+#modal.open{display:flex}
+#modal .box{background:#262b45;border-radius:16px;padding:24px 22px 16px;width:260px;text-align:center}
+#modal p{font-size:17px;margin-bottom:18px}
+#modal button{border:0;border-radius:10px;height:42px;width:100px;margin:0 4px;font-size:16px;color:#fff}
+#yes{background:#e5484d}#no{background:rgba(255,255,255,.15)}
+#toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,22,40,.92);padding:14px 24px;border-radius:12px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:11}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="app" class="init">
+ <div id="top">
+  <span id="ver">버전 b93</span>
+  <button id="timerBtn" class="ctl" aria-label="종료 타이머"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="timerTxt"></span></button>
+  <div id="timerMenu"></div>
+  <div id="disc"><img id="cover" src="../leaf.png" alt=""></div>
+  <div id="title">MapleStory BGM</div>
+  <div id="count"></div>
+  <div id="seek">
+   <div id="bar"><div class="track"></div><div class="fill"></div><div class="knob"></div></div>
+   <div id="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  </div>
+  <div id="btns">
+   <button id="shuffle" class="ctl side off" aria-label="셔플"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z"/></svg></button>
+   <button id="prev" class="ctl side" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+   <button id="play" class="ctl" aria-label="재생"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
+   <button id="next" class="ctl side" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm10-12v12h2V6z"/></svg></button>
+   <button id="repeat" class="ctl side off" aria-label="반복"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><i></i></button>
+  </div>
+  <div id="vol" class="ctl"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/></svg><input id="volIn" type="range" min="0" max="100" value="80" aria-label="음량"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></div>
+ </div>
+ <div id="list"></div>
+</div>
+<div id="modal"><div class="box"><p>삭제하시겠습니까?</p><button id="yes">예</button><button id="no">아니오</button></div></div>
+<div id="toast"></div>
+<audio id="au" preload="auto"></audio>
+<script>
+(function(){
+var VER="b93";
+var R="../";
+var SONGS=[
+ {k:"ellinia",t:"엘리니아",img:"ellinia.jpg",local:1},
+ {k:"ereve",t:"에레브",img:"ereve2.jpg"},
+ {k:"happytown",t:"행복한 마을"},
+ {k:"orbis",t:"오르비스"},
+ {k:"elnath",t:"엘나스"},
+ {k:"temple",t:"시간의 신전"},
+ {k:"lith",t:"리스항구"},
+ {k:"sleepywood",t:"슬리피우드"},
+ {k:"login",t:"로그인"},
+ {k:"eurel",t:"에우렐"},
+ {k:"elldungeon",t:"엘리니아 나무던전"},
+ {k:"ellfield",t:"엘리니아 필드"},
+ {k:"memory",t:"추억의 길"},
+ {k:"regret",t:"후회의 길"},
+ {k:"oblivion",t:"망각의 길"}
+];
+SONGS.forEach(function(s){s.src=R+s.k+".mp3";s.pic=s.local?s.img:R+(s.img||s.k+".jpg")});
+
+/* ---- 저장 / 삭제 / ?reset ---- */
+var DK="mbgm-deleted",PK="mbgm-prefs";
+var qs=location.search;
+if(/[?&]reset\b/.test(qs)){try{localStorage.removeItem(DK)}catch(e){}history.replaceState(null,"",location.pathname)}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var deleted=load(DK,[]);
+var prefs=load(PK,{vol:80,shuffle:false,repeat:0});
+var tracks=[];
+function rebuild(){tracks=SONGS.filter(function(s){return deleted.indexOf(s.k)<0}).sort(function(a,b){return a.t.localeCompare(b.t,"ko")})}
+rebuild();
+
+/* ---- 요소 ---- */
+function $(id){return document.getElementById(id)}
+var app=$("app"),au=$("au"),cover=$("cover"),title=$("title"),list=$("list"),bar=$("bar"),fill=bar.querySelector(".fill"),knob=bar.querySelector(".knob");
+var cur=null,order=[],shuffle=!!prefs.shuffle,repeat=prefs.repeat|0,dragging=false,dragPct=0;
+
+/* ---- 목록 ---- */
+function render(){
+ list.innerHTML="";
+ tracks.forEach(function(s){
+  var r=document.createElement("div");r.className="row"+(cur&&cur.k===s.k?" cur":"");r.dataset.k=s.k;
+  r.innerHTML='<span class="name"></span><button class="del">삭제</button><button class="more" aria-label="메뉴">⋮</button>';
+  r.querySelector(".name").textContent=s.t;
+  list.appendChild(r);
+ });
+ $("count").textContent=tracks.length+"곡";
+}
+var armed=null,pendingDel=null;
+function disarm(){if(armed){armed.classList.remove("armed");armed=null}}
+list.addEventListener("click",function(e){
+ var r=e.target.closest(".row");if(!r)return;var k=r.dataset.k;
+ if(e.target.classList.contains("more")){disarm();armed=r;r.classList.add("armed");return}
+ if(e.target.classList.contains("del")){pendingDel=k;$("modal").classList.add("open");return}
+ if(armed){disarm();return}
+ var s=find(k);if(!s)return;
+ if(cur&&cur.k===s.k){au.currentTime=0;playNow()}else{select(s)}
+ showCtl();
+});
+document.addEventListener("click",function(e){if(armed&&!e.target.closest(".row.armed"))disarm()},true);
+$("no").onclick=function(){$("modal").classList.remove("open");pendingDel=null;disarm()};
+$("yes").onclick=function(){
+ $("modal").classList.remove("open");disarm();
+ if(pendingDel){deleted.push(pendingDel);save(DK,deleted);
+  if(cur&&cur.k===pendingDel){var n=neighbor(1);au.pause();rebuild();if(n&&n.k!==pendingDel&&tracks.length)select(n);else reset()}else rebuild();
+  makeOrder();render();toast("삭제되었습니다")}
+ pendingDel=null;
+};
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(function(){el.classList.remove("show")},1500)}
+function find(k){for(var i=0;i<tracks.length;i++)if(tracks[i].k===k)return tracks[i]}
+
+/* ---- 순서(셔플) ---- */
+function makeOrder(){
+ order=tracks.slice();
+ if(shuffle){for(var i=order.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=order[i];order[i]=order[j];order[j]=t}
+  if(cur){var ix=order.indexOf(cur);if(ix>0){order.splice(ix,1);order.unshift(cur)}}}
+}
+function neighbor(d){
+ if(!order.length)return null;var i=cur?order.indexOf(cur):-1;
+ if(i<0)return order[0];var j=i+d;
+ if(j>=order.length||j<0){if(d>0&&repeat===0)return null;j=(j+order.length)%order.length}
+ return order[j];
+}
+
+/* ---- 재생 ---- */
+function reset(){cur=null;app.classList.add("init");cover.src=R+"leaf.png";title.textContent="MapleStory BGM";au.removeAttribute("src");setPlayIcon();render()}
+function select(s){
+ cur=s;app.classList.remove("init");
+ cover.src=s.pic;title.textContent=s.t;fitTitle();
+ au.muted=false;au.preload="auto";au.src=s.src;au.load();
+ playNow();render();scrollToCur();setMedia();
+}
+var retry=0;
+function playNow(){
+ au.muted=false;retry=0;
+ var p=au.play();if(p&&p.catch)p.catch(function(){au.addEventListener("canplay",onCanPlay,{once:true})});
+}
+function onCanPlay(){if(retry++<3){var p=au.play();if(p&&p.catch)p.catch(function(){})}}
+function go(d){var n=neighbor(d);if(n){if(n===cur){au.currentTime=0;playNow()}else select(n)}else{au.pause();au.currentTime=0}}
+au.addEventListener("ended",function(){
+ if(repeat===2){au.currentTime=0;playNow();return}
+ go(1);
+});
+au.addEventListener("play",setPlayIcon);au.addEventListener("pause",setPlayIcon);
+au.addEventListener("timeupdate",updTime);au.addEventListener("loadedmetadata",updTime);
+function setPlayIcon(){$("playIcon").setAttribute("d",au.paused?"M8 5v14l11-7z":"M6 5h4v14H6zm8 0h4v14h-4z");if("mediaSession"in navigator)navigator.mediaSession.playbackState=au.paused?"paused":"playing"}
+$("play").onclick=function(e){e.stopPropagation();
+ if(!cur){makeOrder();if(order.length)select(order[0]);showCtl();return}
+ if(au.paused)playNow();else au.pause();showCtl();
+};
+$("prev").onclick=function(e){e.stopPropagation();if(au.currentTime>3){au.currentTime=0}else{var n=neighbor(-1)||cur;if(n===cur){au.currentTime=0;playNow()}else select(n)}showCtl()};
+$("next").onclick=function(e){e.stopPropagation();var n=neighbor(1)||order[0];if(n){if(n===cur){au.currentTime=0;playNow()}else select(n)}showCtl()};
+$("shuffle").onclick=function(e){e.stopPropagation();shuffle=!shuffle;prefs.shuffle=shuffle;save(PK,prefs);makeOrder();updModes();showCtl()};
+$("repeat").onclick=function(e){e.stopPropagation();repeat=(repeat+1)%3;prefs.repeat=repeat;save(PK,prefs);updModes();showCtl()};
+function updModes(){$("shuffle").classList.toggle("off",!shuffle);$("repeat").classList.toggle("off",repeat===0);$("repeat").querySelector("i").textContent=repeat===2?"1":""}
+
+/* ---- 재생바 (드래그, 손 뗄 때 적용) ---- */
+function fmt(t){t=isFinite(t)?Math.floor(t):0;return Math.floor(t/60)+":"+("0"+t%60).slice(-2)}
+function setBar(p){p=Math.max(0,Math.min(1,p));fill.style.width=p*100+"%";knob.style.left=p*100+"%"}
+function updTime(){if(dragging)return;var d=au.duration||0;setBar(d?au.currentTime/d:0);$("tCur").textContent=fmt(au.currentTime);$("tDur").textContent=fmt(d)}
+function pct(e){var r=bar.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}
+bar.addEventListener("pointerdown",function(e){if(!cur)return;e.stopPropagation();dragging=true;bar.setPointerCapture(e.pointerId);dragPct=pct(e);setBar(dragPct);$("tCur").textContent=fmt(dragPct*(au.duration||0))});
+bar.addEventListener("pointermove",function(e){if(!dragging)return;dragPct=pct(e);setBar(dragPct);$("tCur").textContent=fmt(dragPct*(au.duration||0))});
+function endDrag(){if(!dragging)return;dragging=false;if(au.duration)au.currentTime=dragPct*au.duration;updTime()}
+bar.addEventListener("pointerup",endDrag);bar.addEventListener("pointercancel",endDrag);
+bar.addEventListener("click",function(e){e.stopPropagation()});
+
+/* ---- 음량 (세제곱 곡선) ---- */
+var volIn=$("volIn");volIn.value=prefs.vol;
+function applyVol(){var v=volIn.value/100;au.volume=v*v*v}
+volIn.addEventListener("input",function(){applyVol();prefs.vol=+volIn.value;save(PK,prefs);showCtl()});
+volIn.addEventListener("click",function(e){e.stopPropagation()});
+applyVol();
+
+/* ---- 컨트롤 표시 (터치 시 3초) ---- */
+var hideT;
+function showCtl(){app.classList.remove("hide");clearTimeout(hideT);hideT=setTimeout(hideCtl,3000)}
+function hideCtl(){if(app.classList.contains("init"))return;app.classList.add("hide");$("timerMenu").classList.remove("open")}
+$("top").addEventListener("click",function(e){
+ if(app.classList.contains("init"))return;
+ if(e.target.closest("button,input,#timerMenu,#bar"))return;
+ if(app.classList.contains("hide"))showCtl();else{clearTimeout(hideT);hideCtl()}
+});
+
+/* ---- 종료 타이머 ---- */
+var timerEnd=0,timerH;
+var menu=$("timerMenu");
+[["끄기",0],["15분",15],["30분",30],["1시간",60],["1시간 30분",90],["2시간",120]].forEach(function(o){
+ var b=document.createElement("button");b.textContent=o[0];
+ b.onclick=function(e){e.stopPropagation();timerEnd=o[1]?Date.now()+o[1]*60000:0;menu.classList.remove("open");tick();showCtl()};
+ menu.appendChild(b);
+});
+$("timerBtn").onclick=function(e){e.stopPropagation();menu.classList.toggle("open");showCtl();clearTimeout(hideT)};
+function tick(){
+ clearTimeout(timerH);
+ if(!timerEnd){$("timerTxt").textContent="";return}
+ var left=timerEnd-Date.now();
+ if(left<=0){timerEnd=0;au.pause();$("timerTxt").textContent="";return}
+ var m=Math.ceil(left/60000);$("timerTxt").textContent=m+"분";
+ timerH=setTimeout(tick,Math.min(left,1000));
+}
+document.addEventListener("visibilitychange",tick);
+
+/* ---- 미디어 세션 ---- */
+function setMedia(){
+ if(!("mediaSession"in navigator)||!cur)return;
+ var abs=new URL(cur.pic,location.href).href;
+ navigator.mediaSession.metadata=new MediaMetadata({title:cur.t,artist:"MapleStory BGM",artwork:[{src:abs,sizes:"560x560",type:"image/jpeg"}]});
+}
+if("mediaSession"in navigator){
+ var ms=navigator.mediaSession;
+ try{ms.setActionHandler("play",function(){playNow()});ms.setActionHandler("pause",function(){au.pause()});
+ ms.setActionHandler("previoustrack",function(){$("prev").click()});ms.setActionHandler("nexttrack",function(){$("next").click()});
+ ms.setActionHandler("seekto",function(d){au.currentTime=d.seekTime})}catch(e){}
+}
+
+/* ---- 목록 자동 스크롤 (안 보일 때만) ---- */
+function scrollToCur(){
+ var r=list.querySelector(".row.cur");if(!r)return;
+ var top=r.offsetTop,bot=top+r.offsetHeight;
+ if(top<list.scrollTop||bot>list.scrollTop+list.clientHeight)list.scrollTo({top:top-list.clientHeight/2+r.offsetHeight/2,behavior:"smooth"});
+}
+
+/* ---- 제목 잘림 방지 ---- */
+function fitTitle(){var s=24;title.style.fontSize=s+"px";while(title.scrollWidth>title.clientWidth&&s>14){s--;title.style.fontSize=s+"px"}}
+cover.addEventListener("click",function(e){e.preventDefault()});
+
+/* ---- 자동 업데이트 ---- */
+function checkUpdate(){
+ fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(h){
+  var m=h.match(/버전 (b\d+)/);
+  if(m&&m[1]!==VER&&!new RegExp("[?&]u="+m[1]+"\\b").test(location.search))location.replace(location.pathname+"?u="+m[1]);
+ }).catch(function(){});
+}
+
+makeOrder();updModes();render();setPlayIcon();checkUpdate();
+})();
+</script>
+</body>
+</html>
