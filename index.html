@@ -293,7 +293,7 @@ button:focus-visible,input:focus-visible,.bar:focus-visible{outline:2px solid va
       </div>
     </div>
     <div class="toast" id="toast"></div>
-    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b93</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">버전 b94</span>
   </section>
 </div>
 <div class="hide-yt"><div id="yt"></div></div>
@@ -483,12 +483,32 @@ document.head.appendChild(s);
 
 /* ---- 음원 파일(mp3) 엔진: 백그라운드·잠금화면 재생 지원 ---- */
 var A=new Audio();A.preload="auto";A.muted=false;var wantPlay=false;
-A.addEventListener("canplay",function(){if(wantPlay&&A.paused){A.muted=false;A.play().catch(function(){})}});
-A.addEventListener("playing",function(){wantPlay=false;A.muted=false;try{A.volume=window.__vol==null?A.volume:window.__vol}catch(e){}});
+function kick(){if(!wantPlay)return;A.muted=false;if(A.paused||A.ended){try{var pr=A.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}}
+["loadedmetadata","loadeddata","canplay","canplaythrough","stalled","suspend"].forEach(function(ev){A.addEventListener(ev,kick)});
+A.addEventListener("playing",function(){wantPlay=false;prefetchNext();A.muted=false;try{A.volume=window.__vol==null?A.volume:window.__vol}catch(e){}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.playing){A.muted=false}});
+/* 다음 곡을 미리 받아 두기: 백그라운드에서 곡이 넘어갈 때 네트워크 대기 없이 바로 재생 */
+var BC={},BL={};
+function peekNext(){
+  var n=S.order.length;if(!n||S.repeat==="one")return null;
+  var p=S.pos+1;
+  if(p>=n){if(S.repeat==="all"&&!S.shuffle)p=0;else return null}
+  for(var c=0;c<n;c++){var q=(p+c)%n;if(q===S.pos)break;var tt=S.tracks[S.order[q]];if(tt&&tt.src)return tt.src}
+  return null;
+}
+function prefetch(src){
+  if(!src||BC[src]||BL[src]||!window.fetch||!window.URL)return;
+  BL[src]=1;
+  fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){BC[src]=URL.createObjectURL(b);delete BL[src];trimCache()}).catch(function(){delete BL[src]});
+}
+function trimCache(){
+  var keep={},c=S.tracks[S.cur];if(c&&c.src)keep[c.src]=1;var nx=peekNext();if(nx)keep[nx]=1;
+  for(var k in BC){if(!keep[k]){try{URL.revokeObjectURL(BC[k])}catch(e){}delete BC[k]}}
+}
+function prefetchNext(){try{var nx=peekNext();if(nx)prefetch(nx)}catch(e){}}
 function useAudio(){var t=S.tracks[S.cur];return !!(t&&t.src)}
 A.onplay=function(){S.playing=true;paintPlay();syncMS()};
-A.onpause=function(){S.playing=false;paintPlay();syncMS()};
+A.onpause=function(){if(A.ended||wantPlay)return;S.playing=false;paintPlay();syncMS()};
 A.onended=function(){onEnded()};
 A.onerror=function(){toast("음원 파일을 불러오지 못했어요")};
 function getTime(){if(useAudio())return A.currentTime||0;try{return yt.getCurrentTime()||0}catch(e){return 0}}
@@ -498,6 +518,7 @@ function pauseAll(){try{A.pause()}catch(e){}try{yt&&ytReady&&yt.pauseVideo()}cat
 function onEnded(){
   if(S.repeat==="one"){if(useAudio()){A.currentTime=0;A.play()}else{try{yt.seekTo(0);yt.playVideo()}catch(x){}}return}
   go(1,S.repeat==="all");
+  syncMS();
 }
 function syncMS(){
   if(!("mediaSession" in navigator))return;
@@ -528,9 +549,14 @@ function select(i,autoplay,keepOrder){try{window.__wake&&window.__wake()}catch(e
     try{yt&&ytReady&&yt.stopVideo()}catch(e){}
     pendingLoad=null;
     A.muted=false;wantPlay=!!autoplay;
-    if(A.getAttribute("data-src")!==t.src){A.src=t.src;A.setAttribute("data-src",t.src)}
+    if(A.getAttribute("data-src")!==t.src){A.src=BC[t.src]||t.src;A.setAttribute("data-src",t.src);if(!BC[t.src])prefetch(t.src)}
     else{try{A.currentTime=0}catch(e){}}
-    if(autoplay)A.play().catch(function(){if(!wantPlay)toast("재생 버튼을 눌러 주세요")});
+    if(autoplay){
+      try{if("mediaSession" in navigator)navigator.mediaSession.playbackState="playing"}catch(e){}
+      var pr=A.play();if(pr&&pr.catch)pr.catch(function(){});
+      clearTimeout(window.__wd);var tries=0;(function chk(){if(!wantPlay)return;kick();if(++tries<8)window.__wd=setTimeout(chk,1200)})();
+    }
+    prefetchNext();
   }else{
     try{A.pause()}catch(e){}
     if(autoplay){
@@ -685,7 +711,7 @@ ic.addEventListener("click",function(){if(!was){return}
 if(v>0){last=v;v=0}else v=last||.8;apply();pop()});
 A.addEventListener("play",apply);apply()})();
 /* 자동 업데이트 */
-(function(){var B="b93";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
+(function(){var B="b94";try{fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(b\d+)"/);if(m&&m[1]!==B&&!/[?&]u=/.test(location.search)){location.replace(location.pathname+"?u="+m[1])}}).catch(function(){})}catch(e){}})();
 /* 시작 */
 buildOrder();paintModes();paintNow();paintProgress();
 })();
